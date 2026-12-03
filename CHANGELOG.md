@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.3.0] - 2026-12-03
+
+- Refactor repository from `pi-extensions` to `agent-extensions` (`pi/extensions/` and `agy/`).
+- Add `agy/statusline.py`: Nerd Font statusline renderer for Antigravity CLI (`agy`).
+
 ## [0.2.0] - 2026-11-25
 
 - Rename `ollama-balance` to `provider-balance` and make it adapter-based: a

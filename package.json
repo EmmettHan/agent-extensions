@@ -1,15 +1,15 @@
 {
-  "name": "pi-extensions",
-  "version": "0.2.0",
+  "name": "agent-extensions",
+  "version": "0.3.0",
   "private": true,
-  "description": "Personal pi extensions",
+  "description": "Personal agent extensions for pi and Antigravity CLI (agy)",
   "license": "MIT",
   "keywords": [
     "pi-package"
   ],
   "pi": {
     "extensions": [
-      "./extensions"
+      "./pi/extensions"
     ]
   },
   "peerDependencies": {

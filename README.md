@@ -1,25 +1,66 @@
-# pi-extensions
+# agent-extensions
 
-Personal [pi](https://github.com/earendil-works/pi-mono) extensions. Each one is
-small, single-purpose, and has no runtime dependencies.
+Personal extensions and statusline scripts for coding agents ([pi](https://github.com/earendil-works/pi-mono) and [Antigravity CLI (`agy`)](https://antigravity.google)). Each component is small, single-purpose, and has no external runtime dependencies.
 
 ## Install
 
+### pi
+
 ```bash
-pi install git:github.com/EmmettHan/pi-extensions
+pi install git:github.com/EmmettHan/agent-extensions
 ```
 
 Or try one invocation without installing:
 
 ```bash
-pi -e git:github.com/EmmettHan/pi-extensions
+pi -e git:github.com/EmmettHan/agent-extensions
+```
+
+For local development via symlink:
+
+```bash
+ln -sf /path/to/agent-extensions/pi/extensions/provider-balance.ts ~/.pi/agent/extensions/provider-balance.ts
+```
+
+### Antigravity CLI (`agy`)
+
+```bash
+ln -sf /path/to/agent-extensions/agy/statusline.py ~/.gemini/antigravity-cli/statusline.sh
+```
+
+And enable it in `~/.gemini/antigravity-cli/settings.json` (or run `/statusline ~/.gemini/antigravity-cli/statusline.sh`):
+
+```json
+{
+  "statusLine": {
+    "type": "command",
+    "command": "~/.gemini/antigravity-cli/statusline.sh",
+    "enabled": true
+  }
+}
 ```
 
 ## Extensions
 
-| Extension | What it does |
-|---|---|
-| [`provider-balance`](extensions/provider-balance.ts) | Account balance for the active provider, in the footer |
+| Agent | Extension | What it does |
+|---|---|---|
+| `pi` | [`provider-balance`](pi/extensions/provider-balance.ts) | Account balance for the active provider, in the footer |
+| `agy` | [`statusline`](agy/statusline.py) | Compact Nerd Font statusline with `G[...]` / `3P[...]` quota & reset countdowns |
+
+---
+
+## agy / statusline
+
+Python 3 statusline renderer for Antigravity CLI (`agy`) reading the session JSON payload from `stdin`:
+
+```text
+ Gemini 4 Hydrogen (High) |  temptest |  main @0dcc9c6 ● |  14% · 140k tokens |  G[99%·3h / 91%·4d] 3P[100% / 100%] |  plan
+```
+
+- **Model, Workspace & VCS**: model display name, directory name, git branch / short commit / dirty marker.
+- **Context Window**: used percentage and token count with green/yellow/red thresholds.
+- **Quota (`G[...]` / `3P[...]`)**: groups Gemini first and 3P second (`5h / weekly` order), hides cycle labels when standard pairs are present, shows hour/day floor countdowns (`·Nh` / `·Nd`) when `< 100%`, and uses an ice-blue/peach/coral palette distinct from context colors.
+- **Cycle Mode**: `auto`, `plan`, `accept-edits` badge.
 
 ---
 
@@ -78,7 +119,7 @@ network failure keeps the last known line rather than surfacing an error.
 ### Adding a provider
 
 Append one object to `ADAPTERS` in
-[`extensions/provider-balance.ts`](extensions/provider-balance.ts):
+[`pi/extensions/provider-balance.ts`](pi/extensions/provider-balance.ts):
 
 ```ts
 const example: Adapter = {
